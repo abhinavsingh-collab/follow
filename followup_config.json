@@ -1,0 +1,18 @@
+{
+  "_help": "Edit this file to change follow-up rules. See outreach/README.md.",
+  "campaign_ids": [],
+  "campaign_name_contains": [],
+  "only_after_sequence_completed": true,
+  "ignore_auto_replies": false,
+  "max_sends_per_run": 50,
+  "followups": [
+    {
+      "wait_days": 3,
+      "body": "Hi {{first_name}},\n\nJust bumping this up in case it got buried. Would you be open to a quick chat about a paid collab with MPL?\n\nThanks,\nAbhinav"
+    },
+    {
+      "wait_days": 5,
+      "body": "Hi {{first_name}},\n\nLast note from me on this. If the timing is off, no worries at all. Happy to reconnect whenever it suits you.\n\nBest,\nAbhinav"
+    }
+  ]
+}
