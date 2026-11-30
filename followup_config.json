@@ -1,18 +1,23 @@
 {
   "_help": "Edit this file to change follow-up rules. See outreach/README.md.",
   "campaign_ids": [],
-  "campaign_name_contains": [],
+  "campaign_name_contains": [
+    "UGC creator hiring - USA"
+  ],
   "only_after_sequence_completed": true,
   "ignore_auto_replies": false,
   "max_sends_per_run": 50,
   "followups": [
     {
       "wait_days": 3,
-      "body": "Hi {{first_name}},\n\nJust bumping this up in case it got buried. Would you be open to a quick chat about a paid collab with MPL?\n\nThanks,\nAbhinav"
+      "body": "Hi {{first_name}},\n\nJust bumping this up in case it got buried. We'd still love to have you in the MPL UGC retainer ($500-$1,000/month for split-screen gameplay + reaction videos). Reply 'interested' and we'll send the application link.\n\nBest,\nMPL Team"
     },
     {
       "wait_days": 5,
-      "body": "Hi {{first_name}},\n\nLast note from me on this. If the timing is off, no worries at all. Happy to reconnect whenever it suits you.\n\nBest,\nAbhinav"
+      "body": "Hi {{first_name}},\n\nLast note from us on this. If the timing is off, no worries at all. Happy to reconnect whenever it suits you.\n\nBest,\nMPL Team"
     }
+  ],
+  "exclude_emails": [
+    "kavya.c@mplgaming.com"
   ]
 }

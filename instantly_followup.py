@@ -205,9 +205,18 @@ def run(client, cfg: dict, send: bool, only_campaigns: list[str] | None = None, 
             if n >= cap:
                 report["stopped_at_cap"] = cap
                 return report
+            if lead["email"].lower() in {x.lower() for x in cfg.get("exclude_emails") or []}:
+                report["skipped"]["excluded"] = report["skipped"].get("excluded", 0) + 1
+                continue
             d = decide(lead, None, cfg, now)
             if d["action"] == "fetch":
-                d = decide(lead, client.emails_for_lead(lead["email"], c["id"]), cfg, now)
+                try:
+                    time.sleep(float(cfg.get("fetch_pause_seconds", 3)))
+                    d = decide(lead, client.emails_for_lead(lead["email"], c["id"]), cfg, now)
+                except Exception as ex:
+                    report["errors"].append({"lead": lead["email"], "error": str(ex)})
+                    log(f"ERROR reading thread {lead['email']}: {ex}")
+                    continue
             if d["action"] == "skip":
                 report["skipped"][d["reason"]] = report["skipped"].get(d["reason"], 0) + 1
                 continue
